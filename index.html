@@ -1,1 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio professionnel d'Eli Atohoun - Data Analytics, Business Intelligence, Power BI et Microsoft Fabric.">
+<title>Eli Atohoun | Data & Business Intelligence</title>
 
+<style>
+:root {
+  --navy:#101b32;
+  --blue:#3568d4;
+  --light:#f4f7fc;
+  --text:#26334a;
+  --muted:#718096;
+  --white:#fff;
+  --purple:#7651c9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+
+header{position:sticky;top:0;z-index:10;background:#fffffffa;border-bottom:1px solid #e8edf5}
+nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:23px;font-weight:800;color:var(--navy)}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.nav-links a:hover{color:var(--blue)}
+
+.hero{background:linear-gradient(120deg,#101b32,#203b68);color:white;padding:110px 0}
+.hero-content{max-width:780px}
+.eyebrow{color:#9fc0ff;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,68px);line-height:1.12;margin:22px 0}
+.hero p{color:#d1dced;font-size:18px;max-width:680px}
+.buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;padding:13px 23px;border-radius:7px;font-weight:bold;background:var(--blue);color:white}
+.btn-outline{background:transparent;border:1px solid #8ba2c6}
+
+section{padding:82px 0}
+.section-light{background:var(--light)}
+.section-title{font-size:34px;color:var(--navy);margin-bottom:12px}
+.section-intro{color:var(--muted);max-width:720px;margin-bottom:35px}
+
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:45px;align-items:center}
+.profile-card{background:var(--navy);color:white;padding:35px;border-radius:15px}
+.profile-card h3{font-size:22px;margin-bottom:12px}
+.profile-card p{color:#d1dced}
+
+.skills-grid,.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill,.project{background:white;border:1px solid #e6ebf3;border-radius:12px;padding:25px}
+.skill h3,.project h3{color:var(--navy);margin-bottom:10px}
+.skill p,.project p{color:var(--muted);font-size:14px}
+
+/* CERTIFICATIONS */
+.certifications{background:#fff}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.cert-card{border:1px solid #e3e9f2;border-radius:16px;padding:30px;background:#fff;box-shadow:0 8px 28px #101b320a;position:relative;overflow:hidden}
+.cert-card.powerbi{border-top:5px solid #e9b600}
+.cert-card.fabric{border-top:5px solid #7651c9}
+.cert-header{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.cert-logo{width:90px;height:90px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:14px;background:#f8f9fc}
+.cert-logo svg{width:72px;height:72px}
+.cert-code{font-size:13px;color:var(--muted);font-weight:bold;letter-spacing:1px}
+.cert-card h3{font-size:23px;color:var(--navy);line-height:1.3}
+.cert-subtitle{color:var(--muted);font-size:14px;margin:16px 0}
+.cert-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold}
+.badge-powerbi{background:#fff5d5;color:#856000}
+.badge-fabric{background:#f0eaff;color:#6740ad}
+.cert-footer{border-top:1px solid #edf0f5;margin-top:22px;padding-top:17px;font-size:12px;color:var(--muted)}
+.cert-note{margin-top:25px;padding:18px 20px;background:#f4f7fc;border-radius:10px;color:#53627a;font-size:13px}
+
+/* PROJECTS */
+.project.featured{grid-column:span 2;background:linear-gradient(135deg,#101b32,#294d80);color:white}
+.project.featured h3{color:white;font-size:25px}
+.project.featured p{color:#d1dced}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{background:#eaf0ff;color:#3159a0;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.featured .tag{background:#ffffff20;color:white}
+
+.demo{background:white;border:1px solid #e1e7f0;border-radius:14px;padding:28px;margin-top:35px}
+.demo-screen{background:#101b32;color:white;min-height:250px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;margin-top:20px}
+.demo-screen p{color:#c6d3e8;margin:10px 0 20px}
+
+.timeline{border-left:3px solid var(--blue);padding-left:25px;margin-top:25px}
+.timeline-item{margin-bottom:25px}
+.timeline-item h3{color:var(--navy)}
+
+.contact{background:var(--navy);color:white;text-align:center}
+.contact h2{color:white}
+.contact p{color:#d1dced;margin:15px auto 25px}
+footer{background:#0a1223;color:#aab8ce;text-align:center;padding:25px;font-size:13px}
+
+@media(max-width:760px){
+nav{padding:15px 0;align-items:flex-start;flex-direction:column}
+.nav-links{gap:13px}
+.hero{padding:75px 0}
+.about-grid,.skills-grid,.projects-grid,.cert-grid{grid-template-columns:1fr}
+.project.featured{grid-column:span 1}
+section{padding:60px 0}
+.cert-header{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#accueil" class="logo">ELI <span>ATOHOUN.</span></a>
+<div class="nav-links">
+<a href="#accueil">Accueil</a>
+<a href="#apropos">À propos</a>
+<a href="#competences">Compétences</a>
+<a href="#certifications">Certifications</a>
+<a href="#projets">Projets</a>
+<a href="#formation">Formation</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">Portfolio professionnel</div>
+<h1>Eli Atohoun</h1>
+<p>Data Analytics & Business Intelligence Developer.
+Je conçois des solutions décisionnelles permettant de transformer
+les données en informations stratégiques.</p>
+<div class="buttons">
+<a href="#projets" class="btn">Découvrir mes projets</a>
+<a href="#contact" class="btn btn-outline">Me contacter</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="apropos">
+<div class="container">
+<div class="about-grid">
+<div>
+<h2 class="section-title">À propos de moi</h2>
+<p>Passionné par la donnée et les technologies décisionnelles,
+je m'intéresse à la conception de solutions complètes de Business
+Intelligence, de l'intégration des données jusqu'à leur visualisation.</p>
+<br>
+<p>Mon approche associe analyse de données, modélisation,
+automatisation des traitements et création de tableaux de bord
+interactifs pour faciliter la prise de décision.</p>
+</div>
+<div class="profile-card">
+<h3>Mon domaine d'expertise</h3>
+<p>Business Intelligence · Data Analytics · Data Warehouse ·
+ETL · Reporting · Automatisation</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section-light" id="competences">
+<div class="container">
+<h2 class="section-title">Compétences techniques</h2>
+<p class="section-intro">Technologies et outils mobilisés dans mes projets.</p>
+<div class="skills-grid">
+<div class="skill"><h3>Power BI</h3><p>Modélisation, DAX, tableaux de bord et visualisation.</p></div>
+<div class="skill"><h3>SQL Server</h3><p>SQL, T-SQL, requêtes et Data Warehouse.</p></div>
+<div class="skill"><h3>Python</h3><p>Traitement des données, scripts ETL et automatisation.</p></div>
+<div class="skill"><h3>Data Modeling</h3><p>Modélisation dimensionnelle et schémas analytiques.</p></div>
+<div class="skill"><h3>Power Platform</h3><p>Power Automate et Power Apps.</p></div>
+<div class="skill"><h3>Reporting</h3><p>SSRS, Report Builder et Crystal Reports.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SECTION CERTIFICATIONS MICROSOFT -->
+<section class="certifications" id="certifications">
+<div class="container">
+<h2 class="section-title">Certifications Microsoft</h2>
+<p class="section-intro">
+Parcours de certification orientés Business Intelligence,
+analyse de données et ingénierie des données.
+</p>
+
+<div class="cert-grid">
+
+<!-- POWER BI PL-300 -->
+<article class="cert-card powerbi">
+<div class="cert-header">
+<div class="cert-logo">
+<svg viewBox="0 0 100 100" role="img" aria-label="Logo Power BI">
+<path d="M15 48 Q15 42 21 42 H31 Q37 42 37 48 V80 H15 Z" fill="#E8B600"/>
+<path d="M40 30 Q40 24 46 24 H56 Q62 24 62 30 V80 H40 Z" fill="#E8B600"/>
+<path d="M65 13 Q65 7 71 7 H81 Q87 7 87 13 V80 H65 Z" fill="#F2C811"/>
+</svg>
+</div>
+<div>
+<div class="cert-code">EXAMEN PL-300</div>
+<h3>Power BI Data Analyst Associate</h3>
+</div>
+</div>
+<p class="cert-subtitle">
+Analyse de données, préparation, modélisation,
+visualisation et gestion de rapports Power BI.
+</p>
+<div class="cert-badge badge-powerbi">
+<span>★</span> PL-300 · En préparation
+</div>
+<div class="cert-footer">
+Microsoft Power BI · Data Analytics
+</div>
+</article>
+
+<!-- MICROSOFT FABRIC DP-700 -->
+<article class="cert-card fabric">
+<div class="cert-header">
+<div class="cert-logo">
+<svg viewBox="0 0 100 100" role="img" aria-label="Logo Microsoft Fabric">
+<defs>
+<linearGradient id="fabricGradient" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#8B5CF6"/>
+<stop offset="50%" stop-color="#C04BD8"/>
+<stop offset="100%" stop-color="#F08A45"/>
+</linearGradient>
+</defs>
+<path d="M50 12 C68 12 84 27 84 43 C84 54 75 62 64 62 H47 C39 62 34 68 34 75 C34 82 41 87 49 87 C67 87 84 72 84 53"
+fill="none" stroke="url(#fabricGradient)" stroke-width="13" stroke-linecap="round"/>
+<path d="M50 12 C32 12 16 27 16 43 C16 54 25 62 36 62 H53 C61 62 66 68 66 75"
+fill="none" stroke="#7651C9" stroke-width="9" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="cert-code">EXAMEN DP-700</div>
+<h3>Fabric Data Engineer Associate</h3>
+</div>
+</div>
+<p class="cert-subtitle">
+Ingénierie des données, pipelines, intégration,
+transformation et solutions analytiques Microsoft Fabric.
+</p>
+<div class="cert-badge badge-fabric">
+<span>★</span> DP-700 · En préparation
+</div>
+<div class="cert-footer">
+Microsoft Fabric · Data Engineering
+</div>
+</article>
+
+</div>
+
+<div class="cert-note">
+<strong>Parcours professionnel :</strong> PL-300 et DP-700 sont
+mes objectifs de certification Microsoft. Les badges officiels
+seront ajoutés après réussite des examens.
+</div>
+</div>
+</section>
+
+<section id="projets">
+<div class="container">
+<h2 class="section-title">Projets sélectionnés</h2>
+<p class="section-intro">Des réalisations illustrant la conception
+de solutions analytiques et décisionnelles.</p>
+
+<div class="projects-grid">
+<div class="project featured">
+<div class="eyebrow">Projet principal · Data & BI</div>
+<h3>LuxJobMarket</h3>
+<p>Luxembourg Job Market Intelligence : une solution décisionnelle
+dédiée à l'analyse du marché de l'emploi luxembourgeois
+à partir des données publiques ADEM.</p>
+<div class="tags">
+<span class="tag">Power BI</span>
+<span class="tag">SQL Server</span>
+<span class="tag">Python</span>
+<span class="tag">DAX</span>
+<span class="tag">ETL</span>
+</div>
+<p>Architecture Data Warehouse, modélisation analytique,
+indicateurs métier et automatisation des traitements.</p>
+</div>
+
+<div class="project">
+<h3>Analyse de données</h3>
+<p>Espace destiné à présenter de futurs projets
+d'analyse et d'exploration de données.</p>
+</div>
+
+<div class="project">
+<h3>Reporting décisionnel</h3>
+<p>Espace destiné à présenter des réalisations
+de reporting et de visualisation.</p>
+</div>
+</div>
+
+<div class="demo">
+<h3>Démonstration interactive – LuxJobMarket</h3>
+<p>Explorez le tableau de bord consacré au marché de l'emploi au Luxembourg.</p>
+<div class="demo-screen">
+<h3>LuxJobMarket Analytics</h3>
+<p>Le rapport Power BI interactif sera intégré
+dans cet espace après sa publication.</p>
+<span class="tag">Démonstration en préparation</span>
+</div>
+<!-- L'intégration Power BI sera ajoutée après publication publique -->
+</div>
+</div>
+</section>
+
+<section class="section-light" id="formation">
+<div class="container">
+<h2 class="section-title">Formation</h2>
+<p class="section-intro">Parcours académique et spécialisation.</p>
+<div class="timeline">
+<div class="timeline-item">
+<h3>AEC – Business Intelligence et Big Data</h3>
+<p>Collège de Bois-de-Boulogne · Montréal, Canada</p>
+</div>
+<div class="timeline-item">
+<h3>Master professionnel</h3>
+<p>2012 · Lomé, Togo</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<h2 class="section-title">Construisons ensemble</h2>
+<p>Vous souhaitez échanger sur la Data, la Business Intelligence
+ou une opportunité professionnelle ? N'hésitez pas à me contacter.</p>
+<a class="btn" href="https://github.com/Elidelas2018">Mon profil GitHub</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 Eli Atohoun · Portfolio professionnel
+<br>Data Analytics | Business Intelligence
+</footer>
+
+</body>
+</html>
